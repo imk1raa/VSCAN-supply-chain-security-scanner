@@ -140,5 +140,5 @@ This scanner was built to demonstrate real-world C-SCRM concepts including:
 
 ## Author
 
-**Kira** – Computer Science Student, Year 4  
+**Kira** – B.Sc. Computer Science, Ramat Gan Academic College (2026)  
 Cybersecurity Seminar Project, 2026
