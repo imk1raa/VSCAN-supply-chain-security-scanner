@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# VSCAN scan output
+scan_report_*.json
+sbom_cyclonedx_*.json
+sbom_spdx_*.json

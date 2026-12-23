@@ -1,0 +1,9 @@
+# Demo input for VSCAN: older package versions with known CVEs,
+# plus a fake PyPI mirror that the URL check should flag.
+# The scanner only reads this file. It does not install anything
+# and never contacts the mirror below.
+--index-url https://pypi-mirror.org/simple
+requests==2.25.0
+urllib3==1.26.4
+pyyaml==5.3
+flask==1.0

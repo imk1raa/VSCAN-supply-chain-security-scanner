@@ -36,11 +36,12 @@ sbom_spdx_YYYYMMDD_HHMMSS.json        ← SBOM in SPDX 2.3 format
 ## Installation
 
 ```bash
-git clone https://github.com/imk1raa/VSCAN.git
-cd VSCAN
+git clone https://github.com/imk1raa/VSCAN-supply-chain-security-scanner.git
+cd VSCAN-supply-chain-security-scanner
 python -m venv .venv
 .venv\Scripts\activate        # Windows
-pip install requests
+source .venv/bin/activate     # Linux / macOS
+pip install -r requirements.txt
 ```
 
 ---
@@ -49,12 +50,49 @@ pip install requests
 
 **Scan a requirements file:**
 ```bash
-python main.py requirements.txt
+python main.py path/to/requirements.txt
+```
+
+**Run the demo** (old package versions with known CVEs and a fake PyPI mirror):
+```bash
+python main.py demo_requirements.txt
 ```
 
 **Scan all installed packages:**
 ```bash
 python main.py --installed
+```
+
+---
+
+## Project Structure
+
+```
+main.py                     ← entry point: reads input, runs the 9 checks, writes reports
+scanner/
+  vulnerability_scanner.py  ← 1. CVE check (OSV, CVE.org, NVD)
+  typosquatting_detector.py ← 2. Levenshtein-based name check
+  hash_checker.py           ← 3. SHA256 vs. PyPI
+  static_analyzer.py        ← 4. AST taint analysis of setup.py
+  package_age_checker.py    ← 5. release age and activity
+  dependency_checker.py     ← 6. transitive dependencies
+  url_checker.py            ← 7. fake mirror detection
+  maintainer_checker.py     ← 8. account takeover signals
+  license_checker.py        ← 9. license risk
+  report_generator.py       ← JSON report, CycloneDX and SPDX SBOMs
+tests/                      ← offline unit tests (pytest)
+demo_requirements.txt       ← sample input for a demo scan
+```
+
+---
+
+## Running Tests
+
+The tests run offline and do not call any external API.
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
 ```
 
 ---
